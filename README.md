@@ -1,27 +1,43 @@
 # ARG-Solver
 
-An offline desktop toolkit built for solving Alternate Reality Game (ARG) ciphers and audio steganography challenges without needing to jump between multiple websites.
+A fast, all-in-one offline desktop toolkit built for Alternate Reality Game (ARG) and CTF investigation. Stop jumping between dozens of websites—analyze images, decode audio transmissions, and crack multi-layer ciphers inside a single lightweight executable that launches in ~2 seconds.
 
 ## Features
-* **Cipher Decoder:** Decode common ARG ciphers and text encodings directly inside the app.
-* **Variable-Speed Spectrogram:** Inspect audio files for hidden images or text with adjustable playback and scanning speeds.
-* **All-Mode SSTV Decoder:** Decode hidden pictures from audio transmissions across Robot64 and other SSTV modes.
 
-## How to Use (Windows)
-1. Go to the **[Releases](../../releases)** section on the right side of this page.
-2. Download the latest **`ARG-Solver.exe`**.
-3. Double-click the file to run it—no Python installation required.
+### Image Forensics & Steganography
+* **Bit-Plane Finder:** Slice and inspect individual RGB/alpha bit planes to uncover hidden watermarks, QR codes, or embedded text.
+* **LSB Extractor:** Extract concealed Least Significant Bit payloads from image channels without external tools.
+* **Built-In Image Editor:** Adjust brightness, contrast, color channels, and inversions on the fly to reveal faint visual clues.
 
-*(Note: Because this app is packaged with PyInstaller, Windows Defender may show a "Windows protected your PC" warning on first launch. Click **More info** → **Run anyway** to open it, or inspect `arg_solver.py` in this repository.)*
+### Cryptography & Encodings
+* **Cipher Decoder & Encoder:** Solve and generate classical ARG ciphers (Caesar, Vigenère, XOR, and more) directly offline.
+* **Text & Base Decoders:** Quickly convert between Base64, Hex, Binary, ASCII, and other common encoding formats.
+
+### Audio Steganography
+* **Variable-Speed Spectrogram:** Visualize audio frequencies with adjustable playback and scanning speeds to spot hidden images or text.
+* **All-Mode SSTV Decoder:** Decode Slow-Scan Television audio signals into images across Robot64 and other standard SSTV modes.
+
+## Quick Start (Windows `.exe`)
+
+1. Open the **Releases** page on the right side of this repository.
+2. Download the latest `ARG-Solver.exe`.
+3. Double-click to launch—no Python setup needed (~2-second startup time depending on hardware).
+
+> **Windows SmartScreen Note:** Because this standalone binary is built with PyInstaller, Windows Defender may display an unrecognized app prompt on first run. Select **More info** → **Run anyway**, or inspect the full source code in `arg_solver.py`.
 
 ## Running from Source
-If you prefer to run the Python script directly (Windows, macOS, or Linux):
 
-1. Install the required libraries:
+To run the toolkit directly via Python on Windows, macOS, or Linux:
+
+1. Install the dependencies:
    ```bash
-   pip install librosa sstv sounddevice soundfile pillow
+   pip install numpy pillow librosa sounddevice soundfile sstv
    ```
-2. Run the app:
+2. Launch the application:
    ```bash
    python arg_solver.py
    ```
+
+## License
+
+Released under the [MIT License](LICENSE).
